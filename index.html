@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPOT THE SCAM — can you tell a scam from the real thing?</title>
+<meta name="description" content="12 realistic texts, emails, calls and posts. Some are scams. Some are real. Tap SCAM or LEGIT, learn the red flags, and earn your rank. A free game to send your parents and grandparents.">
+<meta property="og:title" content="SPOT THE SCAM — scam or legit?">
+<meta property="og:description" content="12 realistic messages. Some are scams, some are real. Can you tell? Built for poidh bounty #600: Build the best AI scam detection game.">
+<meta property="og:image" content="https://magickingdom33.github.io/spot-the-scam/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10142e">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{min-height:100dvh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(120% 65% at 50% -10%,#2b3575 0%,#171d42 48%,#0d1026 100%);
+    color:#f4f6ff;font-size:19px;line-height:1.45;padding:12px 12px 20px;
+    display:flex;flex-direction:column;align-items:center}
+  .wrap{width:100%;max-width:560px}
+  header{text-align:center;margin:4px 0 10px}
+  h1{margin:0;font-size:clamp(34px,9vw,48px);letter-spacing:.5px;line-height:1.02;font-weight:900}
+  h1 .spot{color:#ffd23f} h1 .scam{color:#ff5a5a}
+  .tag{margin:6px 0 0;color:#c3cbf5;font-size:17px}
+  #hud{display:flex;gap:8px;margin:10px 0 8px}
+  .stat{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    border-radius:16px;padding:7px 4px;text-align:center}
+  .stat b{display:block;font-size:24px;line-height:1.1}
+  .stat span{font-size:11px;letter-spacing:1.2px;color:#aab4e8;text-transform:uppercase;font-weight:700}
+  #score{color:#7cfc9a}#streak{color:#ffd23f}
+  #progress{height:14px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:4px 0 12px}
+  #progressfill{height:100%;width:0;background:linear-gradient(90deg,#37e08b,#ffd23f);border-radius:99px;transition:width .4s}
+  #roundlabel{text-align:center;color:#c3cbf5;font-weight:700;font-size:16px;margin:0 0 8px}
+  #roundlabel .diff{color:#ffd23f}
+  /* ---- artifact card: looks like the real thing ---- */
+  #artifact{background:#fff;color:#17203a;border-radius:22px;padding:18px 18px 16px;
+    box-shadow:0 14px 40px rgba(0,0,0,.45);min-height:250px;position:relative;overflow:hidden}
+  #artifact .kind{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#6b7699;
+    font-weight:800;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
+  #artifact .kind .sim{background:#fff3cd;color:#7a5b00;border:1px solid #e6c65c;
+    padding:1px 8px;border-radius:99px;letter-spacing:.4px;text-transform:none;font-size:12px}
+  .sender{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #e4e8f5;margin-bottom:12px}
+  .avatar{width:52px;height:52px;border-radius:50%;background:#dfe6ff;color:#2b3575;flex:none;
+    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+  .sender .who{min-width:0}
+  .sender .name{font-weight:800;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+  .sender .addr{color:#5a6486;font-size:15.5px;overflow-wrap:anywhere}
+  .subject{font-weight:900;font-size:21px;line-height:1.25;margin:0 0 8px}
+  .body{font-size:18.5px}
+  .body p{margin:0 0 10px}
+  .bubble{background:#e9edf7;border-radius:20px 20px 20px 6px;padding:13px 15px;font-size:18.5px;margin:0 24px 10px 0}
+  .bubble.me{background:#2f6bff;color:#fff;border-radius:20px 20px 6px 20px;margin:0 0 10px 24px}
+  .link{color:#1a56db;text-decoration:underline;overflow-wrap:anywhere;font-weight:600}
+  .btnlike{display:block;text-align:center;background:#1a56db;color:#fff;font-weight:800;
+    border-radius:12px;padding:14px;margin:12px 0 4px;font-size:18px}
+  .btnlike.red{background:#c81e1e}.btnlike.dark{background:#17203a}
+  .meta{color:#5a6486;font-size:15px;margin-top:10px}
+  .alertbox{background:#eef6ff;border:2px solid #b9d6ff;border-radius:16px;padding:14px 16px}
+  .alertbox .big{font-size:24px;font-weight:900}
+  .postimg{background:linear-gradient(135deg,#f6c453,#e86a92 55%,#7b5ea7);border-radius:16px;
+    min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;
+    color:#fff;font-weight:900;font-size:24px;padding:18px;text-shadow:0 2px 10px rgba(0,0,0,.45);margin:10px 0}
+  .popup{background:#fff8e1;border:3px solid #c81e1e;border-radius:14px;padding:16px;text-align:center}
+  .popup .warn{font-size:44px;line-height:1}
+  .popup .head{color:#c81e1e;font-weight:900;font-size:24px;line-height:1.2;margin:6px 0}
+  .ticket{border:2px dashed #98a2c3;border-radius:14px;padding:14px 16px;background:#fbfcff}
+  .ticket .row{display:flex;justify-content:space-between;gap:10px;font-size:17px;padding:3px 0}
+  .qr{width:132px;height:132px;margin:12px auto 4px;background:
+    repeating-conic-gradient(#17203a 0% 25%,#fff 0% 50%) 0 0/22px 22px;
+    border:8px solid #fff;outline:2px solid #17203a;border-radius:4px}
+  .call{background:#10142e;color:#f4f6ff;border-radius:18px;padding:16px}
+  .call .who2{text-align:center}
+  .call .cname{font-size:24px;font-weight:900}
+  .call .cnum{color:#aab4e8;font-size:16px}
+  .wave{display:flex;gap:4px;align-items:center;justify-content:center;height:38px;margin:10px 0}
+  .wave i{width:6px;border-radius:3px;background:#37e08b;display:block}
+  .transcript{font-size:18px}
+  .transcript p{margin:0 0 10px}
+  .transcript .spk{color:#ffd23f;font-weight:800}
+  .ev{border-radius:5px;padding:0 2px;transition:background .3s}
+  .revealed .ev{background:#ffe08a;box-shadow:0 0 0 2px #ffb703;font-weight:700}
+  .revealed.good .ev{background:#b8f3cd;box-shadow:0 0 0 2px #22a35a}
+  /* ---- answer buttons ---- */
+  #answers{display:flex;gap:12px;margin-top:16px}
+  .ans{flex:1;border:none;border-radius:20px;padding:20px 6px;font-size:27px;font-weight:900;
+    cursor:pointer;color:#fff;letter-spacing:.5px;min-height:84px;font-family:inherit}
+  .ans small{display:block;font-size:14px;font-weight:700;opacity:.92;letter-spacing:0;margin-top:2px}
+  #btn-scam{background:linear-gradient(180deg,#ff6b6b,#d92b2b);box-shadow:0 6px 0 #8f1616}
+  #btn-legit{background:linear-gradient(180deg,#2fce6e,#159947);box-shadow:0 6px 0 #0b5c2a}
+  .ans:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+  .ans:disabled{opacity:.45;cursor:default;transform:none}
+  .ans.picked{outline:4px solid #fff;outline-offset:2px;opacity:1}
+  /* ---- verdict ---- */
+  #verdict{margin-top:16px;border-radius:20px;padding:18px;display:none}
+  #verdict.show{display:block;animation:pop .25s}
+  @keyframes pop{from{transform:scale(.97);opacity:0}to{transform:scale(1);opacity:1}}
+  #verdict.right{background:#0e3d24;border:2px solid #37e08b}
+  #verdict.wrong{background:#4a1420;border:2px solid #ff5a5a}
+  #verdict h2{margin:0 0 6px;font-size:27px;line-height:1.15}
+  #verdict .points{font-weight:900;color:#ffd23f}
+  #verdict ul{margin:10px 0 4px;padding-left:24px}
+  #verdict li{margin:0 0 8px;font-size:18px}
+  #verdict .rule{background:rgba(255,255,255,.1);border-radius:12px;padding:11px 14px;
+    font-weight:800;font-size:18px;margin-top:12px}
+  .cta{display:block;width:100%;border:none;border-radius:99px;padding:18px 20px;font-size:21px;
+    font-weight:900;cursor:pointer;font-family:inherit;margin-top:14px;
+    background:#ffd23f;color:#231a00;box-shadow:0 6px 0 #c79a00}
+  .cta:active{transform:translateY(4px);box-shadow:0 2px 0 #c79a00}
+  .ghost{display:block;width:100%;background:transparent;color:#c3cbf5;border:2px solid rgba(255,255,255,.35);
+    border-radius:99px;padding:14px 20px;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:10px}
+  /* ---- screens ---- */
+  .screen{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    border-radius:24px;padding:24px 22px;text-align:center}
+  .screen h2{margin:0 0 10px;font-size:30px;line-height:1.15}
+  .screen p{margin:0 0 12px;font-size:18.5px;color:#e6eaff}
+  .how{text-align:left;margin:14px 0;padding:0;list-style:none}
+  .how li{margin:0 0 11px;font-size:18.5px;padding-left:38px;position:relative}
+  .how li b{color:#ffd23f}
+  .how .n{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+    background:#ffd23f;color:#231a00;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .finalscore{font-size:56px;font-weight:900;color:#7cfc9a;line-height:1.05;margin:8px 0 2px}
+  .rank{font-size:25px;font-weight:900;color:#ffd23f;line-height:1.2;margin:6px 0}
+  .breakdown{display:flex;gap:8px;margin:16px 0 4px}
+  .rules{text-align:left;background:rgba(0,0,0,.25);border-radius:16px;padding:14px 18px;margin-top:16px}
+  .rules h3{margin:0 0 8px;font-size:19px;color:#ffd23f}
+  .rules li{margin:0 0 7px;font-size:17.5px}
+  .rules ul{margin:0;padding-left:22px}
+  .hidden{display:none!important}
+  footer{margin-top:18px;text-align:center;font-size:15px;color:#93a0d8;line-height:1.8}
+  footer a{color:#ffd23f;font-weight:800;text-decoration:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1><span class="spot">SPOT</span> THE <span class="scam">SCAM</span></h1>
+  <p class="tag">12 messages. Some are scams. Some are real.<br>Can you tell the difference?</p>
+</header>
+
+<div id="hud" class="hidden">
+  <div class="stat"><b id="score">0</b><span>score</span></div>
+  <div class="stat"><b id="streak">🔥 0</b><span>streak</span></div>
+  <div class="stat"><b id="correct">0/12</b><span>correct</span></div>
+</div>
+<div id="progress" class="hidden"><div id="progressfill"></div></div>
+
+<!-- INTRO -->
+<section id="intro" class="screen">
+  <h2>📱 A game to send your parents &amp; grandparents</h2>
+  <p>Scammers now use AI voices, fake websites and messages that look
+     <b>exactly</b> like the real thing. This game teaches you to spot them — safely.</p>
+  <ul class="how">
+    <li><span class="n">1</span>Read each message like it just landed on <b>your</b> phone.</li>
+    <li><span class="n">2</span>Tap <b>🚨 SCAM</b> or <b>✅ LEGIT</b>. Careful: some are real, and false alarms cost points!</li>
+    <li><span class="n">3</span>See the exact <b>red flags highlighted</b>, in plain language. 12 rounds, harder as you go.</li>
+  </ul>
+  <p>Everything here is <b>simulated</b> — fictional brands, no real links, nothing to install.</p>
+  <button class="cta" id="start">▶ START — ROUND 1</button>
+</section>
+
+<!-- GAME -->
+<main id="game" class="hidden">
+  <p id="roundlabel"></p>
+  <div id="artifact" aria-live="polite"></div>
+  <div id="answers">
+    <button class="ans" id="btn-scam">🚨 SCAM<small>it's a trick</small></button>
+    <button class="ans" id="btn-legit">✅ LEGIT<small>it's real</small></button>
+  </div>
+  <section id="verdict" aria-live="polite"></section>
+</main>
+
+<!-- END -->
+<section id="end" class="screen hidden"></section>
+
+<footer>
+  Built for the <a href="https://poidh.xyz" target="_blank" rel="noopener">poidh</a> bounty
+  <a id="bounty-link" href="https://poidh.xyz/base/bounty/1586" target="_blank" rel="noopener">“Build the best AI scam detection game” (#600)</a><br>
+  All examples are simulated with fictional brands · Open source (MIT)
+</footer>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+
+/* Each round: kind, difficulty, scam:true/false, artifact HTML (evidence spans
+   use class="ev" and light up after answering), flags = plain-language lessons,
+   rule = the one line to remember. */
+const ROUNDS = [
+{ kind:"💬 Text message", diff:"Warm-up", scam:true,
+  html:`<div class="sender"><div class="avatar">🚗</div><div class="who">
+    <div class="name">+1 (555) 014-8823</div><div class="addr">Text message · today 9:41 AM</div></div></div>
+    <div class="bubble">QuickRoad Tolls: You have an <span class="ev">unpaid toll of $6.99</span>.
+    Pay within <span class="ev">12 hours</span> or a $75 late fee will be charged and your
+    license may be suspended. Pay now: <span class="ev link">quickroad-tolls-pay.example/claim</span></div>`,
+  flags:["<b>Urgency:</b> “12 hours or else” is there to stop you thinking. Real toll agencies mail a bill — they don't threaten your license by text.",
+         "<b>Strange sender:</b> a random mobile number, not the toll company.",
+         "<b>Look-alike link:</b> the address is not the official toll website. Tapping it leads to a fake payment page that steals your card."],
+  rule:"Got a surprise bill by text? Never tap the link. Look up the real company yourself." },
+
+{ kind:"📧 Email", diff:"Warm-up", scam:true,
+  html:`<div class="sender"><div class="avatar">🎬</div><div class="who">
+    <div class="name">StreamFlix Support</div>
+    <div class="addr">From: <span class="ev">support@streamf1ix-billing.example</span></div></div></div>
+    <p class="subject">⚠️ Your account will be deleted tonight</p>
+    <div class="body"><p>Dear Customer,</p>
+    <p>We could not process your payment. Your account is <span class="ev">suspended</span> and
+    will be <span class="ev">permanently deleted in 24 hours</span> unless you
+    <span class="ev">verify your card details</span> now.</p>
+    <span class="btnlike red">VERIFY MY CARD NOW</span>
+    <p class="meta">StreamFlix Billing Team</p></div>`,
+  flags:["<b>Sender domain:</b> “streamf<b>1</b>ix” — a number 1 hiding where the letter l should be. Always read the address, not just the name.",
+         "<b>Urgency + fear:</b> deleted tonight! Real companies give you days, and let you fix billing inside the app.",
+         "<b>“Dear Customer”:</b> a real service you pay knows your name."],
+  rule:"Check the sender's address letter by letter. One wrong letter = fake." },
+
+{ kind:"🏦 Bank alert", diff:"Warm-up", scam:false,
+  html:`<div class="sender"><div class="avatar">🏦</div><div class="who">
+    <div class="name">First Harbor Bank</div><div class="addr">Text message · today 8:02 AM</div></div></div>
+    <div class="alertbox"><p class="big">Did you spend $42.18?</p>
+    <div class="body"><p>First Harbor Bank: A purchase of <span class="ev">$42.18 at GreenMart Grocery</span>
+    was made with your card ending <span class="ev">4417</span>.</p>
+    <p>Reply <b>YES</b> if this was you, or <b>NO</b> if it wasn't.
+    <span class="ev">We will never ask for your PIN, password, or a code.</span></p>
+    <p class="meta">Questions? Call the number on the back of your card.</p></div></div>`,
+  flags:["<b>No link, no payment request:</b> it only asks YES or NO — there's nothing to steal.",
+         "<b>Specific and checkable:</b> exact amount, store, and your card's last 4 digits.",
+         "<b>Safe instruction:</b> “call the number on the back of your card” is exactly what a real bank says."],
+  rule:"Real alerts ask you to confirm — they never send a link to “fix” it." },
+
+{ kind:"📱 Social media post", diff:"Getting trickier", scam:true,
+  html:`<div class="sender"><div class="avatar">🛋️</div><div class="who">
+    <div class="name">Neighborhood Marketplace</div>
+    <div class="addr">Seller: <span class="ev">“Dana M.” · joined yesterday · 0 sales</span></div></div></div>
+    <div class="postimg">🛋️ Like-new sofa — $80!<br><span style="font-size:17px">Must go today, moving abroad</span></div>
+    <div class="body"><p>Beautiful sofa, barely used. <span class="ev">Lots of people asking</span> —
+    first to send a <span class="ev">$40 deposit by gift card</span> holds it.
+    <span class="ev">No pickups today, I'll ship it to you.</span> Message me fast!</p></div>`,
+  flags:["<b>Too good + too urgent:</b> an $80 like-new sofa, “must go today,” rivals circling — pressure so you pay before thinking.",
+         "<b>Gift-card deposit:</b> gift cards are cash. Once sent, the money is gone forever. Honest sellers take payment at pickup.",
+         "<b>Brand-new account:</b> joined yesterday, zero sales, and won't let you see the item."],
+  rule:"Never pay a deposit for something you haven't seen, from someone you can't verify." },
+
+{ kind:"💻 Computer popup", diff:"Getting trickier", scam:true,
+  html:`<div class="popup"><div class="warn">⚠️</div>
+    <p class="head">YOUR COMPUTER IS INFECTED!</p>
+    <div class="body"><p><span class="ev">5 viruses detected.</span> Your photos and bank
+    details are being stolen <span class="ev">RIGHT NOW</span>.</p>
+    <p><span class="ev">Do NOT shut down your computer.</span> Call Tech Support immediately:</p>
+    <p style="font-size:26px;font-weight:900;margin:4px 0">1-800-555-0199</p>
+    <span class="btnlike red">CALL NOW — DO NOT CLOSE THIS WINDOW</span></div></div>`,
+  flags:["<b>Fear + a phone number:</b> the “support agent” who answers will ask for remote access and payment. Real companies never flash phone numbers in popups.",
+         "<b>“Don't shut down / don't close”:</b> they fear the one thing that beats them — you closing the tab. Closing it is always safe.",
+         "<b>A web page can't scan your computer.</b> This is just a scary picture in your browser."],
+  rule:"Scary popup? Close the tab. Never call the number on screen." },
+
+{ kind:"📦 Delivery notice", diff:"Getting trickier", scam:false,
+  html:`<div class="sender"><div class="avatar">📦</div><div class="who">
+    <div class="name">ParcelPost</div><div class="addr">Email · from tracking@parcelpost.example</div></div></div>
+    <p class="subject">Your package arrives Thursday</p>
+    <div class="body"><p>Hi Margaret,</p>
+    <p>Your order of <span class="ev">garden gloves (order #8841)</span> is on its way and
+    should arrive <span class="ev">Thursday by 8 PM</span>.</p>
+    <p><span class="ev">No payment is due.</span> Track it anytime in the ParcelPost app
+    or on our website using your order number.</p>
+    <p class="meta">You received this because you placed an order with us.</p></div>`,
+  flags:["<b>You were expecting it:</b> it names the exact item and order number from a purchase you made.",
+         "<b>Nothing is asked of you:</b> no fee, no card details, no “redelivery charge.” Real deliveries don't charge surprise fees by email.",
+         "<b>It sends you to the app yourself</b> instead of pushing a payment link."],
+  rule:"Expected package + no payment request = relax. Surprise fee = scam." },
+
+{ kind:"🅿️ Parking ticket", diff:"Sneaky", scam:true,
+  html:`<div class="ticket"><p class="subject" style="text-align:center">PARKING VIOLATION</p>
+    <div class="row"><span>Fine due</span><b>$45.00</b></div>
+    <div class="row"><span>Pay by</span><b class="ev">TODAY to avoid doubling</b></div>
+    <div class="qr" aria-hidden="true"></div>
+    <p style="text-align:center;margin:6px 0 2px"><b>SCAN TO PAY NOW</b><br>
+    <span class="ev link">city-parking-payments.example</span></p>
+    <p class="meta" style="text-align:center">No ticket number, no license plate, no city name printed.</p></div>`,
+  flags:["<b>QR codes hide the destination:</b> you can't see where a QR code leads until you've already arrived. Scammers stick fake QR codes over real ones.",
+         "<b>Missing details:</b> a real ticket shows your plate, the location, the violation, and a ticket number you can look up.",
+         "<b>“Pay today or it doubles”</b> — the classic urgency squeeze."],
+  rule:"Never pay a QR code on a ticket or meter. Go to the city's real website yourself." },
+
+{ kind:"🪙 Crypto giveaway", diff:"Sneaky", scam:true,
+  html:`<div class="sender"><div class="avatar">🚀</div><div class="who">
+    <div class="name">MoonCoin Official ✓</div>
+    <div class="addr">Social post · <span class="ev">@MoonCoinGiveaway2026</span></div></div></div>
+    <div class="postimg">🎉 100,000 FOLLOWERS!<br><span style="font-size:19px">Send 0.1 ETH → get 0.2 ETH back!</span></div>
+    <div class="body"><p>To thank our community we're <span class="ev">doubling every deposit</span>
+    for the next <span class="ev">2 hours only</span>. Send to the address in our bio.
+    <span class="ev">Thousands already paid out!</span> 🚀🚀</p></div>`,
+  flags:["<b>Too good to be true:</b> nobody doubles free money. If it sounds like free money, you are the product.",
+         "<b>Fake urgency + fake proof:</b> “2 hours only” and “thousands paid” stop you checking. The checkmark and logo are easy to copy.",
+         "<b>Crypto can't be reversed:</b> once sent, there is no bank to call and no refund. That's why scammers love it."],
+  rule:"“Send money to get more money back” is always, always a scam." },
+
+{ kind:"🖼️ AI photo ad", diff:"Sneaky", scam:true,
+  html:`<div class="sender"><div class="avatar">🍵</div><div class="who">
+    <div class="name">Celebrity Health Secrets</div>
+    <div class="addr">Sponsored post · <span class="ev">page created 3 days ago</span></div></div></div>
+    <div class="postimg">🍵 “I lost 30 lbs with this tea!”<br>
+    <span style="font-size:17px">— a very famous actor, apparently</span></div>
+    <div class="body"><p>Doctors are <span class="ev">furious</span>! This miracle tea melts fat
+    while you sleep. In the photo his hand has <span class="ev">six fingers</span> and the
+    teacup <span class="ev">melts into the table</span>. Order in the next
+    <span class="ev">15 minutes</span> for 70% off!</p></div>`,
+  flags:["<b>AI-generated image:</b> six fingers and a melting teacup. AI pictures still fumble hands, text, and reflections — zoom in.",
+         "<b>Borrowed fame:</b> a celebrity face is not proof. AI can put anyone's face and voice on anything now.",
+         "<b>Miracle claim + countdown:</b> “doctors are furious” and a 15-minute timer are sales tricks, not evidence."],
+  rule:"A famous face in an ad proves nothing. Check hands, text, and the page's age." },
+
+{ kind:"💼 Job offer", diff:"Hard mode", scam:false,
+  html:`<div class="sender"><div class="avatar">💼</div><div class="who">
+    <div class="name">Riverside Library</div>
+    <div class="addr">Email · from <span class="ev">jobs@riversidelibrary.example</span></div></div></div>
+    <p class="subject">Part-time front desk assistant — $19/hour</p>
+    <div class="body"><p>Hello,</p>
+    <p>We're hiring a front desk assistant, <span class="ev">15 hours a week</span>, at our
+    <span class="ev">Main Street branch</span>. Pay is <span class="ev">$19/hour</span>,
+    paid every two weeks.</p>
+    <p>Apply in person at the front desk or through our website.
+    <span class="ev">We never charge a fee to apply or for equipment.</span>
+    Interviews are held at the library next week.</p></div>`,
+  flags:["<b>Realistic pay and place:</b> $19/hour at a named local branch — believable, not $95/hour from your couch.",
+         "<b>No fee, ever:</b> real employers never charge you to apply, train, or buy equipment. “We'll send a check, buy gift cards” is the scam version.",
+         "<b>Verifiable:</b> you can walk in, or find the posting on the library's own website."],
+  rule:"A real job pays you. If a “job” asks you for money first, it's a scam." },
+
+{ kind:"💌 Friendly stranger", diff:"Hard mode", scam:true,
+  html:`<div class="sender"><div class="avatar">💌</div><div class="who">
+    <div class="name">+1 (555) 902-4471</div><div class="addr">Text message · “wrong number”</div></div></div>
+    <div class="bubble">Hi Sarah, lunch tomorrow still on? 😊</div>
+    <div class="bubble me">Sorry, wrong number!</div>
+    <div class="bubble">Oh, my mistake! But you seem so kind. I'm <span class="ev">Elena, a fashion
+    designer</span>. Since we're talking… my <span class="ev">uncle taught me a crypto
+    investment</span> that earns <span class="ev">30% every month</span>. I could teach you too,
+    friend. Shall we chat every day?</div>`,
+  flags:["<b>The “wrong number” opener:</b> this is how pig-butchering scams start — weeks of friendly chat to build trust before money is mentioned.",
+         "<b>Impossible returns:</b> 30% a month, guaranteed, does not exist. Real investments can lose money and say so.",
+         "<b>Fast friendship:</b> a stranger who wants to talk daily and mentor your money is farming you, not befriending you."],
+  rule:"A stranger who befriends you and mentions investing is a scammer — every time." },
+
+{ kind:"📞 Voice call transcript", diff:"Final boss", scam:true,
+  html:`<div class="call"><div class="who2">
+    <div class="cname">📞 Unknown number</div>
+    <div class="cnum">Incoming call · the voice sounds exactly like your grandson</div></div>
+    <div class="wave" aria-hidden="true"><i style="height:14px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:36px"></i><i style="height:16px"></i><i style="height:28px"></i><i style="height:12px"></i><i style="height:32px"></i><i style="height:18px"></i></div>
+    <div class="transcript">
+    <p><span class="spk">“Grandson”:</span> Grandma, it's me. I'm in trouble — I was in a car
+    accident and I'm <span class="ev">at the police station</span>. I need bail money
+    <span class="ev">right now</span>.</p>
+    <p><span class="spk">“Grandson”:</span> Please <span class="ev">don't tell Mom</span>,
+    she'd be so upset. Can you buy <span class="ev">gift cards</span> and read me the numbers?
+    Hurry, they're about to take my phone.</p></div></div>`,
+  flags:["<b>AI can clone a voice</b> from a few seconds of audio — a video, a voicemail, social media. Sounding like family proves nothing anymore.",
+         "<b>Secrecy + urgency:</b> “don't tell Mom” and “right now” cut you off from the one check that saves you: calling your grandson on his real number.",
+         "<b>Gift cards for bail:</b> no police station, court, or hospital takes gift cards. Ever."],
+  rule:"Family emergency call? Hang up, call them back on their real number. Agree on a family code word." },
+];
+
+let idx=0, score=0, streak=0, bestStreak=0, correct=0, falseAlarms=0, missed=0, answered=false;
+
+function diffLabel(d){ return `<span class="diff">${d}</span>`; }
+
+function showRound(){
+  answered=false;
+  const r=ROUNDS[idx];
+  $("roundlabel").innerHTML=`Round ${idx+1} of ${ROUNDS.length} · ${diffLabel(r.diff)} — scam or legit?`;
+  const art=$("artifact");
+  art.className=""; art.id="artifact";
+  art.innerHTML=`<p class="kind"><span>${r.kind}</span><span class="sim">simulated</span></p>`+r.html;
+  const v=$("verdict"); v.className=""; v.innerHTML="";
+  [$("btn-scam"),$("btn-legit")].forEach(b=>{b.disabled=false;b.classList.remove("picked");});
+  $("progressfill").style.width=(idx/ROUNDS.length*100)+"%";
+  hud();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function hud(){
+  $("score").textContent=score;
+  $("streak").textContent="🔥 "+streak;
+  $("correct").textContent=correct+"/"+ROUNDS.length;
+}
+
+function answer(saidScam){
+  if(answered) return;
+  answered=true;
+  const r=ROUNDS[idx];
+  const right = saidScam===r.scam;
+  const btn = saidScam ? $("btn-scam") : $("btn-legit");
+  btn.classList.add("picked");
+  [$("btn-scam"),$("btn-legit")].forEach(b=>b.disabled=true);
+  const art=$("artifact");
+  art.classList.add("revealed"); if(!r.scam) art.classList.add("good");
+  let points=0, headline="";
+  if(right){
+    streak++; bestStreak=Math.max(bestStreak,streak); correct++;
+    points=100+Math.min((streak-1)*20,100); score+=points;
+    headline = r.scam ? "🚨 Correct — that's a SCAM!" : "✅ Correct — that's LEGIT!";
+  }else{
+    streak=0;
+    if(r.scam){ missed++; points=-60; headline="😬 That was a SCAM — it slipped past you."; }
+    else{ falseAlarms++; points=-40; headline="🙂 False alarm — that one was LEGIT."; }
+    score=Math.max(0,score+points);
+  }
+  hud();
+  $("progressfill").style.width=((idx+1)/ROUNDS.length*100)+"%";
+  const last = idx===ROUNDS.length-1;
+  const v=$("verdict");
+  v.className="show "+(right?"right":"wrong");
+  v.innerHTML=`<h2>${headline} <span class="points">${points>0?"+":""}${points} pts</span></h2>
+    <p style="margin:0">${r.scam
+      ? "The highlighted parts are the red flags:"
+      : "The highlighted parts are why it's trustworthy:"}</p>
+    <ul>${r.flags.map(f=>`<li>${f}</li>`).join("")}</ul>
+    <div class="rule">⭐ Remember: ${r.rule}</div>
+    <button class="cta" id="next">${last?"🏁 SEE MY RANK":"NEXT ROUND →"}</button>`;
+  $("next").onclick=()=>{ idx++; last?endGame():showRound(); };
+  $("next").focus({preventScroll:true});
+  v.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function rank(){
+  if(correct===12) return ["🏆 SCAM-PROOF GRANDPARENT","A perfect 12/12. Scammers fear you. Now teach the family!"];
+  if(correct>=10)  return ["🛡️ SCAM SPOTTER SUPREME","Almost nothing gets past you. Your family is safer with you watching."];
+  if(correct>=8)   return ["👀 SHARP-EYED NEIGHBOR","You catch most tricks. A little more practice and you're untouchable."];
+  if(correct>=6)   return ["🌱 GETTING WARMER","You're learning the red flags. Play again and watch your score jump."];
+  return ["🎯 EASY TARGET (for now)","Scammers would love you — today. Read the flags, play again, and flip that around."];
+}
+
+function endGame(){
+  $("game").classList.add("hidden");
+  const [title,blurb]=rank();
+  const e=$("end");
+  e.classList.remove("hidden");
+  e.innerHTML=`<h2>🏁 Game over!</h2>
+    <div class="finalscore">${score} pts</div>
+    <div class="rank">${title}</div>
+    <p>${blurb}</p>
+    <div class="breakdown">
+      <div class="stat"><b>${correct}/12</b><span>correct</span></div>
+      <div class="stat"><b>🔥 ${bestStreak}</b><span>best streak</span></div>
+      <div class="stat"><b>${missed}</b><span>scams missed</span></div>
+      <div class="stat"><b>${falseAlarms}</b><span>false alarms</span></div>
+    </div>
+    <button class="cta" id="share">📋 COPY MY SCORE — CHALLENGE FAMILY</button>
+    <button class="ghost" id="again">↻ PLAY AGAIN</button>
+    <div class="rules"><h3>⭐ The 5 golden rules</h3><ul>
+      <li><b>Slow down.</b> Urgency is the scammer's best weapon.</li>
+      <li><b>Check the sender</b> — address, number, account age — letter by letter.</li>
+      <li><b>Never pay</b> by gift card, crypto, or wire to a stranger. No exceptions.</li>
+      <li><b>Verify on your own:</b> hang up / close it, then call the real number or open the real app yourself.</li>
+      <li><b>Family code word:</b> agree on one, so an AI voice can't fool you.</li>
+    </ul></div>`;
+  $("share").onclick=async()=>{
+    const txt=`🚨 SPOT THE SCAM — I scored ${score} pts (${correct}/12 correct) and earned the rank "${title.replace(/^\S+\s/,"")}". `+
+      `12 realistic texts, emails and calls — some scams, some real. Can you beat me? `+
+      `https://magickingdom33.github.io/spot-the-scam/`;
+    try{
+      if(navigator.share){ await navigator.share({title:"Spot the Scam",text:txt}); }
+      else{ await navigator.clipboard.writeText(txt); $("share").textContent="✅ COPIED — PASTE IT ANYWHERE!"; }
+    }catch(err){ /* user cancelled share sheet */ }
+    setTimeout(()=>{const b=$("share"); if(b)b.textContent="📋 COPY MY SCORE — CHALLENGE FAMILY";},2200);
+  };
+  $("again").onclick=start;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function start(){
+  idx=0; score=0; streak=0; bestStreak=0; correct=0; falseAlarms=0; missed=0;
+  $("intro").classList.add("hidden");
+  $("end").classList.add("hidden");
+  $("hud").classList.remove("hidden");
+  $("progress").classList.remove("hidden");
+  $("game").classList.remove("hidden");
+  showRound();
+}
+
+$("start").onclick=start;
+$("btn-scam").onclick=()=>answer(true);
+$("btn-legit").onclick=()=>answer(false);
+document.addEventListener("keydown",e=>{
+  if($("game").classList.contains("hidden")) return;
+  if(!answered && (e.key==="s"||e.key==="S"||e.key==="ArrowLeft")) answer(true);
+  if(!answered && (e.key==="l"||e.key==="L"||e.key==="ArrowRight")) answer(false);
+});
+</script>
+</body>
+</html>
